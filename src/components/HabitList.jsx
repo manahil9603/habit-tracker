@@ -1,6 +1,6 @@
 import HabitCard from './HabitCard';
 
-export default function HabitList({ habits, onToggle, onDelete }) {
+export default function HabitList({ habits, onToggle, onDelete, onRename }) {
   if (!habits.length) {
     return (
       <div className="empty">
@@ -13,7 +13,7 @@ export default function HabitList({ habits, onToggle, onDelete }) {
   return (
     <div className="habit-list">
       {habits.map((h) => (
-        <HabitCard key={h.id} habit={h} onToggle={onToggle} onDelete={onDelete} />
+        <HabitCard key={h.id} habit={h} onToggle={onToggle} onDelete={onDelete} onRename={onRename} />
       ))}
     </div>
   );

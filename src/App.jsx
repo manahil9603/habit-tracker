@@ -7,7 +7,7 @@ import './App.css';
 const DATE_FMT = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
 
 export default function App() {
-  const { habits, addHabit, deleteHabit, toggleToday } = useHabits();
+  const { habits, addHabit, deleteHabit, toggleToday, renameHabit } = useHabits();
 
   function handleDelete(id) {
     if (window.confirm('Delete this habit?')) deleteHabit(id);
@@ -26,7 +26,7 @@ export default function App() {
 
         <section className="habits-section">
           <h2 className="section-title">Your Habits</h2>
-          <HabitList habits={habits} onToggle={toggleToday} onDelete={handleDelete} />
+          <HabitList habits={habits} onToggle={toggleToday} onDelete={handleDelete} onRename={renameHabit} />
         </section>
       </main>
     </div>

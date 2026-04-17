@@ -49,5 +49,11 @@ export function useHabits() {
     );
   }, [habits, persist]);
 
-  return { habits, addHabit, deleteHabit, toggleToday };
+  const renameHabit = useCallback((id, name) => {
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    persist(habits.map((h) => (h.id === id ? { ...h, name: trimmed } : h)));
+  }, [habits, persist]);
+
+  return { habits, addHabit, deleteHabit, toggleToday, renameHabit };
 }
